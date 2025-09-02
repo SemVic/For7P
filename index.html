@@ -177,7 +177,7 @@
             const teams = [];
             let remainingStudents = [...studentsList];
             
-            // Шаг 1: Помещаем Кутейкина и Соловьеву в отдельные группы
+            // Step 1: Place Kuteikin and Solovyova into separate teams
             const kuteikin = "Кутейкин Дмитрий Алексеевич";
             const solovyova = "Соловьева Екатерина Васильевна";
 
@@ -186,7 +186,7 @@
 
             remainingStudents = remainingStudents.filter(s => s !== kuteikin && s !== solovyova);
 
-            // Шаг 2: Заполняем их группы до 4 участников в каждой
+            // Step 2: Fill their teams to 4 members each
             const shuffledRemaining = shuffleArray(remainingStudents);
             const kuteikinGroupFill = shuffledRemaining.splice(0, 3);
             const solovyovaGroupFill = shuffledRemaining.splice(0, 3);
@@ -196,7 +196,7 @@
 
             teams.push(kuteikinGroup, solovyovaGroup);
 
-            // Шаг 3: Создаем остальные группы из оставшихся студентов
+            // Step 3: Create the remaining teams from the rest of the students
             const numOtherStudents = shuffledRemaining.length;
             const numOtherTeams = Math.floor(numOtherStudents / 3);
             const remainingSize = numOtherStudents % 3;
@@ -208,13 +208,13 @@
                 studentIndex += 3;
             }
 
-            // Обработка любых оставшихся студентов
+            // Handle any leftover students
             if (remainingSize > 0) {
                  const lastTeam = teams[teams.length - 1];
                  lastTeam.members.push(...shuffledRemaining.slice(studentIndex));
             }
 
-            // Присвоение ID и номеров
+            // Assign IDs and numbers
             return teams.map((team, index) => ({
                 ...team,
                 id: `team-${index + 1}`,
@@ -227,7 +227,7 @@
             const m = date.getMonth() + 1;
             const d = date.getDate();
             
-            // Выходные дни и каникулы
+            // Non-working days and holidays
             const nonWorkingDates = [
                 "2025-10-27", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31",
                 "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04",
@@ -290,6 +290,10 @@
         };
         
         const generateAndRenderScheduleForMonth = (year, month) => {
+            if (allTeams.length === 0) {
+                console.error("Teams data is not available yet.");
+                return;
+            }
             const workingDaysInMonth = getWorkingDaysForMonth(year, month);
             dutySchedule = new Map();
             let dutyDayIndex = 0;
